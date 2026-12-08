@@ -1,0 +1,17 @@
+.DS_Store
+*.orig
+*.swp
+*~
+.cache
+.claude
+.clangd
+.serena
+.vscode
+TAGS
+cscope.*
+doit*
+local.mk
+tags
+
+# place to put local stuff that isn't picked up by git
+local
