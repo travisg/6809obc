@@ -1,3 +1,3 @@
 #!/bin/sh -v
 
-rm -f *.lst *.rel *.rst *.sym *.ihx *.bin
+rm -f *.lst *.rel *.rst *.sym *.ihx *.hlr *.bin

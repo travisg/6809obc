@@ -1,9 +1,9 @@
 #!/bin/sh
 
+# needs ASxxxx V6 (as6809, aslink) on the path
 echo "buildling rom"
 make -C libihex &&
-as6809 -losxff rom main uart vectab &&
-aslink -niu rom &&
+as6809 -lsxff -o+rom main uart vectab &&
+aslink -n -u -i+rom.ihx rom &&
 libihex/ihextobin -o 0x8000 rom.ihx rom.bin &&
 libihex/ihextobin -o 0xc000 rom.ihx rom.c000.bin
-

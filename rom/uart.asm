@@ -1,4 +1,4 @@
-    .area rom (ABS)
+    .area rom
 
 ; uart registers
 uart_base   = 0x8000
