@@ -25,9 +25,11 @@ Outputs: `rom.c000.bin` is the 16K image of `C000-FFFF`; `rom.bin` is a 32K imag
 |---|---|---|
 | `0000-7FFF` | 32K SRAM (62256) | `!A15` |
 | `8000-BFFF` | I/O, 2K per select | 74HC139 on A14/A15, 74HC138 on A11-A13 |
-| `C000-FFFF` | 28C256 EEPROM, one 16K half | JP2 drives the EEPROM's A14 |
+| `C000-FFFF` | 28C256 EEPROM, upper 16K | 74HC139 on A14/A15; the EEPROM's A14 is the CPU's, so always high |
 
 Within I/O: `IOSEL0-3` at `8000/8800/9000/9800` (16550 UART on `IOSEL0`, regs at `8000-8007`), and `EXTIOSEL0-3` at `A000-BFFF` go to the expansion header. The UART runs at 115200 8N1 off a 1.8432 MHz crystal (divisor 1).
+
+JP2 is the EEPROM's write enable: it ties `!WE` to VCC (write-protected) or to GND. The CPU's clock is the 8 MHz oscillator on EXTAL, so a 68B09's E clock is 2 MHz. The 16550's INTR drives `!IRQ` through a PN2222; its MR is tied low, so RESET does not reset the UART.
 
 ## ROM layout
 
